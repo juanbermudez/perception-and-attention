@@ -2,7 +2,7 @@
 // The docs store worker (src/store/worker.ts) is bundled first, with sqlite3.wasm gzipped and
 // base64-encoded inside it, and then embedded in the page as a string (spec §11.1).
 // WEBMCP_OT_TOKEN / WEBMCP_OT_TOKEN_EDGE add WebMCP origin-trial tokens for the hosted origin (scripts/origin-trial.mjs).
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
@@ -56,6 +56,8 @@ const html = withOriginTrial(template, process.env)
   .replace("/* SCRIPT */", () => script);
 await mkdir("dist", { recursive: true });
 await writeFile("dist/index.html", html);
+// Hosted preview assets live beside the self-contained application.
+await cp("public", "dist", { recursive: true });
 const kib = (bytes) => `${(bytes / 1024).toFixed(0)} KiB`;
 console.log(`Built dist/index.html (${kib(html.length)}; docs store worker ${kib(workerText.length)}, of which sqlite3.wasm ${kib(wasmText.length)})`);
 const tokens = ORIGIN_TRIAL_ENV.filter((name) => process.env[name]?.trim());

@@ -13,6 +13,8 @@ The four perception topics come first; the last two cover how the brain controls
 
 The build is a single self-contained HTML file. It makes no network requests at runtime.
 
+Live demo: [perception-and-attention.pages.dev](https://perception-and-attention.pages.dev/). The static Cloudflare Pages deployment includes the screenshot in `public/social/` for Open Graph and X link previews; `pnpm build` copies these public assets into `dist/` alongside the app. For future deployments, upload `dist/index.html` and `dist/social/` together; exclude any local test artifacts in `dist/`.
+
 ## Why
 
 I made this guide as a refresher on some details of human attention that I wanted to revisit while working on a personal project. When I came across [math](https://github.com/pmndrs/math), a library by Isaac Mason ([X](https://x.com/isaac_mason_), [GitHub](https://github.com/isaac-mason)), it seemed like a great way to make it visual.
